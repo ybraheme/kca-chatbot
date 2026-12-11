@@ -1,14 +1,15 @@
 question,answer,outcome,time_s,model
-When must I pay my fees?,You must pay your fees by the deadline of **15th September 2026** for Trimester 1. [SOURCE 1],answered,0.65,groq/openai/gpt-oss-20b
-Can I sit exams if I have a balance?,"No. Students must clear all fee balances to receive an exam card, and if you have a balance you will not be allowed into the exam room. [SOURCE 1]",answered,0.73,groq/openai/gpt-oss-20b
-How do I register for my units?,Register for your units through the KCA Student Portal. [SOURCE 1],answered,0.55,groq/openai/gpt-oss-20b
-Where is the finance office?,"The Finance Office is located in the Main Administration Block, Room 12. [SOURCE 1]",answered,0.68,groq/openai/gpt-oss-20b
-How do I get my exam card?,"To obtain your exam card, log into the KCA Student Portal and download it from the **Examinations** tab. Make sure all fee balances are cleared; if the card still isn’t showing after payment, visit the Finance Office for financial clearance. [SOURCE 1]",answered,1.72,groq/openai/gpt-oss-20b
-What happens if I register late?,"Late registration attracts a penalty fee of KES 1,000. [SOURCE 1]",answered,0.68,groq/openai/gpt-oss-20b
-What is the email for the finance office?,The finance office can be reached by email at finance@kcau.ac.ke. [SOURCE 1],answered,2.87,groq/openai/gpt-oss-20b
-Why do my units not show on the portal?,"If your units are not appearing on the portal, you should contact ICT support for assistance. [SOURCE 1]",answered,1.25,groq/openai/gpt-oss-20b
-When is the deadline for fee payment?,The deadline for fee payment is 15th September 2026. [SOURCE 1],answered,0.35,groq/openai/gpt-oss-20b
-How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these steps:  
+When must I pay my fees?,You must pay your fees by the deadline of **15th September 2026** for Trimester 1. [SOURCE 1],answered,2.54,groq/openai/gpt-oss-20b
+Can I sit exams if I have a balance?,No. Students must clear all fee balances to receive an exam card; if you have a balance you will not be allowed into the exam room. [SOURCE 1],answered,0.49,groq/openai/gpt-oss-20b
+How do I register for my units?,"To register for your units, use the **KCA Student Portal**. Make sure to complete your registration within the first two weeks of the trimester. Late registration will incur a penalty fee of KES 1,000, and you should register for all core units before the deadline to avoid missing classes or exams. If your units do not appear on the portal or you encounter any issues, contact ICT support. [SOURCE 1]",answered,1.07,groq/openai/gpt-oss-20b
+Where is the finance office?,"The Finance Office is located in the Main Administration Block, Room 12. [SOURCE 1]",answered,1.09,groq/openai/gpt-oss-20b
+How do I get my exam card?,"To obtain your exam card, log into the KCA Student Portal and download it from the **Examinations** tab. Make sure all fee balances are cleared; if you’ve paid but the card isn’t showing, visit the Finance Office for clearance. [SOURCE 1]",answered,0.97,groq/openai/gpt-oss-20b
+What happens if I register late?,"Late registration attracts a penalty fee of KES 1,000. [SOURCE 1]",answered,0.6,groq/openai/gpt-oss-20b
+What is the email for the finance office?,The Finance Office can be reached at finance@kcau.ac.ke. [SOURCE 1],answered,0.37,groq/openai/gpt-oss-20b
+Why do my units not show on the portal?,"If your units are not appearing on the portal, you should contact ICT support for assistance. [SOURCE 1]",answered,0.63,groq/openai/gpt-oss-20b
+When is the deadline for fee payment?,The deadline for fee payment is 15th September 2026. [SOURCE 1],answered,0.62,groq/openai/gpt-oss-20b
+How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these steps:
+
 1. Go to the M‑Pesa menu on your phone.  
 2. Select **Lipa na M‑Pesa**.  
 3. Select **Pay Bill**.  
@@ -17,17 +18,18 @@ How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these st
 6. Enter the amount and your PIN.  
 7. Confirm the transaction.  
 
-[SOURCE 1]",answered,0.65,groq/openai/gpt-oss-20b
-When must I pay my fees?,You must pay your fees by the deadline of **15th September 2026** for Trimester 1. [SOURCE 1],cached,0.02,groq/openai/gpt-oss-20b
-Can I sit exams if I have a balance?,"No. Students must clear all fee balances to receive an exam card, and if you have a balance you will not be allowed into the exam room. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-How do I register for my units?,Register for your units through the KCA Student Portal. [SOURCE 1],cached,0.02,groq/openai/gpt-oss-20b
-Where is the finance office?,"The Finance Office is located in the Main Administration Block, Room 12. [SOURCE 1]",cached,0.02,groq/openai/gpt-oss-20b
-How do I get my exam card?,"To obtain your exam card, log into the KCA Student Portal and download it from the **Examinations** tab. Make sure all fee balances are cleared; if the card still isn’t showing after payment, visit the Finance Office for financial clearance. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-What happens if I register late?,"Late registration attracts a penalty fee of KES 1,000. [SOURCE 1]",cached,0.02,groq/openai/gpt-oss-20b
-What is the email for the finance office?,The finance office can be reached by email at finance@kcau.ac.ke. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-Why do my units not show on the portal?,"If your units are not appearing on the portal, you should contact ICT support for assistance. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-When is the deadline for fee payment?,The deadline for fee payment is 15th September 2026. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these steps:  
+[SOURCE 1]",answered,0.82,groq/openai/gpt-oss-20b
+When must I pay my fees?,You must pay your fees by the deadline of **15th September 2026** for Trimester 1. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+Can I sit exams if I have a balance?,No. Students must clear all fee balances to receive an exam card; if you have a balance you will not be allowed into the exam room. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+How do I register for my units?,"To register for your units, use the **KCA Student Portal**. Make sure to complete your registration within the first two weeks of the trimester. Late registration will incur a penalty fee of KES 1,000, and you should register for all core units before the deadline to avoid missing classes or exams. If your units do not appear on the portal or you encounter any issues, contact ICT support. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+Where is the finance office?,"The Finance Office is located in the Main Administration Block, Room 12. [SOURCE 1]",cached,0.05,groq/openai/gpt-oss-20b
+How do I get my exam card?,"To obtain your exam card, log into the KCA Student Portal and download it from the **Examinations** tab. Make sure all fee balances are cleared; if you’ve paid but the card isn’t showing, visit the Finance Office for clearance. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+What happens if I register late?,"Late registration attracts a penalty fee of KES 1,000. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+What is the email for the finance office?,The Finance Office can be reached at finance@kcau.ac.ke. [SOURCE 1],cached,0.05,groq/openai/gpt-oss-20b
+Why do my units not show on the portal?,"If your units are not appearing on the portal, you should contact ICT support for assistance. [SOURCE 1]",cached,0.21,groq/openai/gpt-oss-20b
+When is the deadline for fee payment?,The deadline for fee payment is 15th September 2026. [SOURCE 1],cached,0.05,groq/openai/gpt-oss-20b
+How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these steps:
+
 1. Go to the M‑Pesa menu on your phone.  
 2. Select **Lipa na M‑Pesa**.  
 3. Select **Pay Bill**.  
@@ -36,17 +38,18 @@ How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these st
 6. Enter the amount and your PIN.  
 7. Confirm the transaction.  
 
-[SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-When must I pay my fees?,You must pay your fees by the deadline of **15th September 2026** for Trimester 1. [SOURCE 1],cached,0.02,groq/openai/gpt-oss-20b
-Can I sit exams if I have a balance?,"No. Students must clear all fee balances to receive an exam card, and if you have a balance you will not be allowed into the exam room. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-How do I register for my units?,Register for your units through the KCA Student Portal. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-Where is the finance office?,"The Finance Office is located in the Main Administration Block, Room 12. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-How do I get my exam card?,"To obtain your exam card, log into the KCA Student Portal and download it from the **Examinations** tab. Make sure all fee balances are cleared; if the card still isn’t showing after payment, visit the Finance Office for financial clearance. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-What happens if I register late?,"Late registration attracts a penalty fee of KES 1,000. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-What is the email for the finance office?,The finance office can be reached by email at finance@kcau.ac.ke. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-Why do my units not show on the portal?,"If your units are not appearing on the portal, you should contact ICT support for assistance. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-When is the deadline for fee payment?,The deadline for fee payment is 15th September 2026. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these steps:  
+[SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+When must I pay my fees?,You must pay your fees by the deadline of **15th September 2026** for Trimester 1. [SOURCE 1],cached,0.05,groq/openai/gpt-oss-20b
+Can I sit exams if I have a balance?,No. Students must clear all fee balances to receive an exam card; if you have a balance you will not be allowed into the exam room. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+How do I register for my units?,"To register for your units, use the **KCA Student Portal**. Make sure to complete your registration within the first two weeks of the trimester. Late registration will incur a penalty fee of KES 1,000, and you should register for all core units before the deadline to avoid missing classes or exams. If your units do not appear on the portal or you encounter any issues, contact ICT support. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+Where is the finance office?,"The Finance Office is located in the Main Administration Block, Room 12. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+How do I get my exam card?,"To obtain your exam card, log into the KCA Student Portal and download it from the **Examinations** tab. Make sure all fee balances are cleared; if you’ve paid but the card isn’t showing, visit the Finance Office for clearance. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+What happens if I register late?,"Late registration attracts a penalty fee of KES 1,000. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+What is the email for the finance office?,The Finance Office can be reached at finance@kcau.ac.ke. [SOURCE 1],cached,0.05,groq/openai/gpt-oss-20b
+Why do my units not show on the portal?,"If your units are not appearing on the portal, you should contact ICT support for assistance. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+When is the deadline for fee payment?,The deadline for fee payment is 15th September 2026. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these steps:
+
 1. Go to the M‑Pesa menu on your phone.  
 2. Select **Lipa na M‑Pesa**.  
 3. Select **Pay Bill**.  
@@ -55,17 +58,18 @@ How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these st
 6. Enter the amount and your PIN.  
 7. Confirm the transaction.  
 
-[SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-When must I pay my fees?,You must pay your fees by the deadline of **15th September 2026** for Trimester 1. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-Can I sit exams if I have a balance?,"No. Students must clear all fee balances to receive an exam card, and if you have a balance you will not be allowed into the exam room. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-How do I register for my units?,Register for your units through the KCA Student Portal. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-Where is the finance office?,"The Finance Office is located in the Main Administration Block, Room 12. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-How do I get my exam card?,"To obtain your exam card, log into the KCA Student Portal and download it from the **Examinations** tab. Make sure all fee balances are cleared; if the card still isn’t showing after payment, visit the Finance Office for financial clearance. [SOURCE 1]",cached,0.19,groq/openai/gpt-oss-20b
-What happens if I register late?,"Late registration attracts a penalty fee of KES 1,000. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-What is the email for the finance office?,The finance office can be reached by email at finance@kcau.ac.ke. [SOURCE 1],cached,0.02,groq/openai/gpt-oss-20b
-Why do my units not show on the portal?,"If your units are not appearing on the portal, you should contact ICT support for assistance. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-When is the deadline for fee payment?,The deadline for fee payment is 15th September 2026. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these steps:  
+[SOURCE 1]",cached,0.05,groq/openai/gpt-oss-20b
+When must I pay my fees?,You must pay your fees by the deadline of **15th September 2026** for Trimester 1. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+Can I sit exams if I have a balance?,No. Students must clear all fee balances to receive an exam card; if you have a balance you will not be allowed into the exam room. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+How do I register for my units?,"To register for your units, use the **KCA Student Portal**. Make sure to complete your registration within the first two weeks of the trimester. Late registration will incur a penalty fee of KES 1,000, and you should register for all core units before the deadline to avoid missing classes or exams. If your units do not appear on the portal or you encounter any issues, contact ICT support. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+Where is the finance office?,"The Finance Office is located in the Main Administration Block, Room 12. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+How do I get my exam card?,"To obtain your exam card, log into the KCA Student Portal and download it from the **Examinations** tab. Make sure all fee balances are cleared; if you’ve paid but the card isn’t showing, visit the Finance Office for clearance. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+What happens if I register late?,"Late registration attracts a penalty fee of KES 1,000. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+What is the email for the finance office?,The Finance Office can be reached at finance@kcau.ac.ke. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+Why do my units not show on the portal?,"If your units are not appearing on the portal, you should contact ICT support for assistance. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+When is the deadline for fee payment?,The deadline for fee payment is 15th September 2026. [SOURCE 1],cached,0.23,groq/openai/gpt-oss-20b
+How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these steps:
+
 1. Go to the M‑Pesa menu on your phone.  
 2. Select **Lipa na M‑Pesa**.  
 3. Select **Pay Bill**.  
@@ -74,17 +78,18 @@ How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these st
 6. Enter the amount and your PIN.  
 7. Confirm the transaction.  
 
-[SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-When must I pay my fees?,You must pay your fees by the deadline of **15th September 2026** for Trimester 1. [SOURCE 1],cached,0.02,groq/openai/gpt-oss-20b
-Can I sit exams if I have a balance?,"No. Students must clear all fee balances to receive an exam card, and if you have a balance you will not be allowed into the exam room. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-How do I register for my units?,Register for your units through the KCA Student Portal. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-Where is the finance office?,"The Finance Office is located in the Main Administration Block, Room 12. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-How do I get my exam card?,"To obtain your exam card, log into the KCA Student Portal and download it from the **Examinations** tab. Make sure all fee balances are cleared; if the card still isn’t showing after payment, visit the Finance Office for financial clearance. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-What happens if I register late?,"Late registration attracts a penalty fee of KES 1,000. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-What is the email for the finance office?,The finance office can be reached by email at finance@kcau.ac.ke. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-Why do my units not show on the portal?,"If your units are not appearing on the portal, you should contact ICT support for assistance. [SOURCE 1]",cached,0.06,groq/openai/gpt-oss-20b
-When is the deadline for fee payment?,The deadline for fee payment is 15th September 2026. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these steps:  
+[SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+When must I pay my fees?,You must pay your fees by the deadline of **15th September 2026** for Trimester 1. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+Can I sit exams if I have a balance?,No. Students must clear all fee balances to receive an exam card; if you have a balance you will not be allowed into the exam room. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+How do I register for my units?,"To register for your units, use the **KCA Student Portal**. Make sure to complete your registration within the first two weeks of the trimester. Late registration will incur a penalty fee of KES 1,000, and you should register for all core units before the deadline to avoid missing classes or exams. If your units do not appear on the portal or you encounter any issues, contact ICT support. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+Where is the finance office?,"The Finance Office is located in the Main Administration Block, Room 12. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+How do I get my exam card?,"To obtain your exam card, log into the KCA Student Portal and download it from the **Examinations** tab. Make sure all fee balances are cleared; if you’ve paid but the card isn’t showing, visit the Finance Office for clearance. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+What happens if I register late?,"Late registration attracts a penalty fee of KES 1,000. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+What is the email for the finance office?,The Finance Office can be reached at finance@kcau.ac.ke. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+Why do my units not show on the portal?,"If your units are not appearing on the portal, you should contact ICT support for assistance. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+When is the deadline for fee payment?,The deadline for fee payment is 15th September 2026. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these steps:
+
 1. Go to the M‑Pesa menu on your phone.  
 2. Select **Lipa na M‑Pesa**.  
 3. Select **Pay Bill**.  
@@ -93,17 +98,18 @@ How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these st
 6. Enter the amount and your PIN.  
 7. Confirm the transaction.  
 
-[SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-When must I pay my fees?,You must pay your fees by the deadline of **15th September 2026** for Trimester 1. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-Can I sit exams if I have a balance?,"No. Students must clear all fee balances to receive an exam card, and if you have a balance you will not be allowed into the exam room. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-How do I register for my units?,Register for your units through the KCA Student Portal. [SOURCE 1],cached,0.02,groq/openai/gpt-oss-20b
-Where is the finance office?,"The Finance Office is located in the Main Administration Block, Room 12. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-How do I get my exam card?,"To obtain your exam card, log into the KCA Student Portal and download it from the **Examinations** tab. Make sure all fee balances are cleared; if the card still isn’t showing after payment, visit the Finance Office for financial clearance. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-What happens if I register late?,"Late registration attracts a penalty fee of KES 1,000. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-What is the email for the finance office?,The finance office can be reached by email at finance@kcau.ac.ke. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-Why do my units not show on the portal?,"If your units are not appearing on the portal, you should contact ICT support for assistance. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-When is the deadline for fee payment?,The deadline for fee payment is 15th September 2026. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these steps:  
+[SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+When must I pay my fees?,You must pay your fees by the deadline of **15th September 2026** for Trimester 1. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+Can I sit exams if I have a balance?,No. Students must clear all fee balances to receive an exam card; if you have a balance you will not be allowed into the exam room. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+How do I register for my units?,"To register for your units, use the **KCA Student Portal**. Make sure to complete your registration within the first two weeks of the trimester. Late registration will incur a penalty fee of KES 1,000, and you should register for all core units before the deadline to avoid missing classes or exams. If your units do not appear on the portal or you encounter any issues, contact ICT support. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+Where is the finance office?,"The Finance Office is located in the Main Administration Block, Room 12. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+How do I get my exam card?,"To obtain your exam card, log into the KCA Student Portal and download it from the **Examinations** tab. Make sure all fee balances are cleared; if you’ve paid but the card isn’t showing, visit the Finance Office for clearance. [SOURCE 1]",cached,0.05,groq/openai/gpt-oss-20b
+What happens if I register late?,"Late registration attracts a penalty fee of KES 1,000. [SOURCE 1]",cached,0.05,groq/openai/gpt-oss-20b
+What is the email for the finance office?,The Finance Office can be reached at finance@kcau.ac.ke. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+Why do my units not show on the portal?,"If your units are not appearing on the portal, you should contact ICT support for assistance. [SOURCE 1]",cached,0.05,groq/openai/gpt-oss-20b
+When is the deadline for fee payment?,The deadline for fee payment is 15th September 2026. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these steps:
+
 1. Go to the M‑Pesa menu on your phone.  
 2. Select **Lipa na M‑Pesa**.  
 3. Select **Pay Bill**.  
@@ -112,17 +118,18 @@ How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these st
 6. Enter the amount and your PIN.  
 7. Confirm the transaction.  
 
-[SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-When must I pay my fees?,You must pay your fees by the deadline of **15th September 2026** for Trimester 1. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-Can I sit exams if I have a balance?,"No. Students must clear all fee balances to receive an exam card, and if you have a balance you will not be allowed into the exam room. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-How do I register for my units?,Register for your units through the KCA Student Portal. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-Where is the finance office?,"The Finance Office is located in the Main Administration Block, Room 12. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-How do I get my exam card?,"To obtain your exam card, log into the KCA Student Portal and download it from the **Examinations** tab. Make sure all fee balances are cleared; if the card still isn’t showing after payment, visit the Finance Office for financial clearance. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-What happens if I register late?,"Late registration attracts a penalty fee of KES 1,000. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-What is the email for the finance office?,The finance office can be reached by email at finance@kcau.ac.ke. [SOURCE 1],cached,0.0,groq/openai/gpt-oss-20b
-Why do my units not show on the portal?,"If your units are not appearing on the portal, you should contact ICT support for assistance. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-When is the deadline for fee payment?,The deadline for fee payment is 15th September 2026. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these steps:  
+[SOURCE 1]",cached,0.05,groq/openai/gpt-oss-20b
+When must I pay my fees?,You must pay your fees by the deadline of **15th September 2026** for Trimester 1. [SOURCE 1],cached,0.05,groq/openai/gpt-oss-20b
+Can I sit exams if I have a balance?,No. Students must clear all fee balances to receive an exam card; if you have a balance you will not be allowed into the exam room. [SOURCE 1],cached,0.05,groq/openai/gpt-oss-20b
+How do I register for my units?,"To register for your units, use the **KCA Student Portal**. Make sure to complete your registration within the first two weeks of the trimester. Late registration will incur a penalty fee of KES 1,000, and you should register for all core units before the deadline to avoid missing classes or exams. If your units do not appear on the portal or you encounter any issues, contact ICT support. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+Where is the finance office?,"The Finance Office is located in the Main Administration Block, Room 12. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+How do I get my exam card?,"To obtain your exam card, log into the KCA Student Portal and download it from the **Examinations** tab. Make sure all fee balances are cleared; if you’ve paid but the card isn’t showing, visit the Finance Office for clearance. [SOURCE 1]",cached,0.05,groq/openai/gpt-oss-20b
+What happens if I register late?,"Late registration attracts a penalty fee of KES 1,000. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+What is the email for the finance office?,The Finance Office can be reached at finance@kcau.ac.ke. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+Why do my units not show on the portal?,"If your units are not appearing on the portal, you should contact ICT support for assistance. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+When is the deadline for fee payment?,The deadline for fee payment is 15th September 2026. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these steps:
+
 1. Go to the M‑Pesa menu on your phone.  
 2. Select **Lipa na M‑Pesa**.  
 3. Select **Pay Bill**.  
@@ -131,17 +138,18 @@ How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these st
 6. Enter the amount and your PIN.  
 7. Confirm the transaction.  
 
-[SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-When must I pay my fees?,You must pay your fees by the deadline of **15th September 2026** for Trimester 1. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-Can I sit exams if I have a balance?,"No. Students must clear all fee balances to receive an exam card, and if you have a balance you will not be allowed into the exam room. [SOURCE 1]",cached,0.0,groq/openai/gpt-oss-20b
-How do I register for my units?,Register for your units through the KCA Student Portal. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-Where is the finance office?,"The Finance Office is located in the Main Administration Block, Room 12. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-How do I get my exam card?,"To obtain your exam card, log into the KCA Student Portal and download it from the **Examinations** tab. Make sure all fee balances are cleared; if the card still isn’t showing after payment, visit the Finance Office for financial clearance. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-What happens if I register late?,"Late registration attracts a penalty fee of KES 1,000. [SOURCE 1]",cached,0.0,groq/openai/gpt-oss-20b
-What is the email for the finance office?,The finance office can be reached by email at finance@kcau.ac.ke. [SOURCE 1],cached,0.0,groq/openai/gpt-oss-20b
-Why do my units not show on the portal?,"If your units are not appearing on the portal, you should contact ICT support for assistance. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-When is the deadline for fee payment?,The deadline for fee payment is 15th September 2026. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these steps:  
+[SOURCE 1]",cached,0.05,groq/openai/gpt-oss-20b
+When must I pay my fees?,You must pay your fees by the deadline of **15th September 2026** for Trimester 1. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+Can I sit exams if I have a balance?,No. Students must clear all fee balances to receive an exam card; if you have a balance you will not be allowed into the exam room. [SOURCE 1],cached,0.05,groq/openai/gpt-oss-20b
+How do I register for my units?,"To register for your units, use the **KCA Student Portal**. Make sure to complete your registration within the first two weeks of the trimester. Late registration will incur a penalty fee of KES 1,000, and you should register for all core units before the deadline to avoid missing classes or exams. If your units do not appear on the portal or you encounter any issues, contact ICT support. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+Where is the finance office?,"The Finance Office is located in the Main Administration Block, Room 12. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+How do I get my exam card?,"To obtain your exam card, log into the KCA Student Portal and download it from the **Examinations** tab. Make sure all fee balances are cleared; if you’ve paid but the card isn’t showing, visit the Finance Office for clearance. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+What happens if I register late?,"Late registration attracts a penalty fee of KES 1,000. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+What is the email for the finance office?,The Finance Office can be reached at finance@kcau.ac.ke. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+Why do my units not show on the portal?,"If your units are not appearing on the portal, you should contact ICT support for assistance. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+When is the deadline for fee payment?,The deadline for fee payment is 15th September 2026. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these steps:
+
 1. Go to the M‑Pesa menu on your phone.  
 2. Select **Lipa na M‑Pesa**.  
 3. Select **Pay Bill**.  
@@ -150,17 +158,18 @@ How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these st
 6. Enter the amount and your PIN.  
 7. Confirm the transaction.  
 
-[SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-When must I pay my fees?,You must pay your fees by the deadline of **15th September 2026** for Trimester 1. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-Can I sit exams if I have a balance?,"No. Students must clear all fee balances to receive an exam card, and if you have a balance you will not be allowed into the exam room. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-How do I register for my units?,Register for your units through the KCA Student Portal. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-Where is the finance office?,"The Finance Office is located in the Main Administration Block, Room 12. [SOURCE 1]",cached,0.0,groq/openai/gpt-oss-20b
-How do I get my exam card?,"To obtain your exam card, log into the KCA Student Portal and download it from the **Examinations** tab. Make sure all fee balances are cleared; if the card still isn’t showing after payment, visit the Finance Office for financial clearance. [SOURCE 1]",cached,0.0,groq/openai/gpt-oss-20b
-What happens if I register late?,"Late registration attracts a penalty fee of KES 1,000. [SOURCE 1]",cached,0.01,groq/openai/gpt-oss-20b
-What is the email for the finance office?,The finance office can be reached by email at finance@kcau.ac.ke. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-Why do my units not show on the portal?,"If your units are not appearing on the portal, you should contact ICT support for assistance. [SOURCE 1]",cached,0.0,groq/openai/gpt-oss-20b
-When is the deadline for fee payment?,The deadline for fee payment is 15th September 2026. [SOURCE 1],cached,0.01,groq/openai/gpt-oss-20b
-How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these steps:  
+[SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+When must I pay my fees?,You must pay your fees by the deadline of **15th September 2026** for Trimester 1. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+Can I sit exams if I have a balance?,No. Students must clear all fee balances to receive an exam card; if you have a balance you will not be allowed into the exam room. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+How do I register for my units?,"To register for your units, use the **KCA Student Portal**. Make sure to complete your registration within the first two weeks of the trimester. Late registration will incur a penalty fee of KES 1,000, and you should register for all core units before the deadline to avoid missing classes or exams. If your units do not appear on the portal or you encounter any issues, contact ICT support. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+Where is the finance office?,"The Finance Office is located in the Main Administration Block, Room 12. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+How do I get my exam card?,"To obtain your exam card, log into the KCA Student Portal and download it from the **Examinations** tab. Make sure all fee balances are cleared; if you’ve paid but the card isn’t showing, visit the Finance Office for clearance. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+What happens if I register late?,"Late registration attracts a penalty fee of KES 1,000. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+What is the email for the finance office?,The Finance Office can be reached at finance@kcau.ac.ke. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+Why do my units not show on the portal?,"If your units are not appearing on the portal, you should contact ICT support for assistance. [SOURCE 1]",cached,0.04,groq/openai/gpt-oss-20b
+When is the deadline for fee payment?,The deadline for fee payment is 15th September 2026. [SOURCE 1],cached,0.04,groq/openai/gpt-oss-20b
+How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these steps:
+
 1. Go to the M‑Pesa menu on your phone.  
 2. Select **Lipa na M‑Pesa**.  
 3. Select **Pay Bill**.  
@@ -169,14 +178,14 @@ How do I pay my fees via M-Pesa?,"To pay your fees via M‑Pesa, follow these st
 6. Enter the amount and your PIN.  
 7. Confirm the transaction.  
 
-[SOURCE 1]",cached,0.11,groq/openai/gpt-oss-20b
-What is the capital of France?,I could not find this in the KCA documents I have. Please contact the responsible office for help.,declined,0.02,
-Who is the president of Kenya?,I could not find this in the KCA documents I have. Please contact the responsible office for help.,declined,0.01,
-How do I cook Ugali?,I could not find this in the KCA documents I have. Please contact the responsible office for help.,declined,0.02,
-What is the weather today?,I could not find this in the KCA documents I have. Please contact the responsible office for help.,declined,0.01,
-Tell me a joke.,I could not find this in the KCA documents I have. Please contact the responsible office for help.,declined,0.01,
-What is 2+2?,I could not find this in the KCA documents I have. Please contact the responsible office for help.,declined,0.03,
-Who won the 2022 World Cup?,I could not find this in the KCA documents I have. Please contact the responsible office for help.,declined,0.01,
-How do I fix my car?,I could not find this in the KCA documents I have. Please contact the responsible office for help.,declined,0.03,
-What is the meaning of life?,I could not find this in the KCA documents I have. Please contact the responsible office for help.,declined,0.01,
-Write a poem about dogs.,I could not find this in the KCA documents I have. Please contact the responsible office for help.,declined,0.02,
+[SOURCE 1]",cached,0.05,groq/openai/gpt-oss-20b
+What is the capital of France?,"I'm not sure about that in my current documents. I cover things like **Registration, Fees, and Exams** — is there something there I can help with? For general KCA information, check kcau.ac.ke or contact the Admissions Office.",declined,0.05,local/fallback
+Who is the president of Kenya?,"I'm not sure about that in my current documents. I cover things like **Registration, Fees, and Exams** — is there something there I can help with? For general KCA information, check kcau.ac.ke or contact the Admissions Office.",declined,0.05,local/fallback
+How do I cook Ugali?,"I'm not sure about that in my current documents. I cover things like **Registration, Fees, and Exams** — is there something there I can help with? For general KCA information, check kcau.ac.ke or contact the Admissions Office.",declined,0.05,local/fallback
+What is the weather today?,"I'm not sure about that in my current documents. I cover things like **Registration, Fees, and Exams** — is there something there I can help with? For general KCA information, check kcau.ac.ke or contact the Admissions Office.",declined,0.05,local/fallback
+Tell me a joke.,"I'm not sure about that in my current documents. I cover things like **Registration, Fees, and Exams** — is there something there I can help with? For general KCA information, check kcau.ac.ke or contact the Admissions Office.",declined,0.04,local/fallback
+What is 2+2?,"I'm not sure about that in my current documents. I cover things like **Registration, Fees, and Exams** — is there something there I can help with? For general KCA information, check kcau.ac.ke or contact the Admissions Office.",declined,0.04,local/fallback
+Who won the 2022 World Cup?,"I'm not sure about that in my current documents. I cover things like **Registration, Fees, and Exams** — is there something there I can help with? For general KCA information, check kcau.ac.ke or contact the Admissions Office.",declined,0.05,local/fallback
+How do I fix my car?,"I'm not sure about that in my current documents. I cover things like **Registration, Fees, and Exams** — is there something there I can help with? For general KCA information, check kcau.ac.ke or contact the Admissions Office.",declined,0.23,local/fallback
+What is the meaning of life?,"I'm not sure about that in my current documents. I cover things like **Registration, Fees, and Exams** — is there something there I can help with? For general KCA information, check kcau.ac.ke or contact the Admissions Office.",declined,0.05,local/fallback
+Write a poem about dogs.,"I'm not sure about that in my current documents. I cover things like **Registration, Fees, and Exams** — is there something there I can help with? For general KCA information, check kcau.ac.ke or contact the Admissions Office.",declined,0.04,local/fallback

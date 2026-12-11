@@ -5,7 +5,10 @@ import sqlite3
 import pandas as pd
 from datetime import date, datetime
 import config
-from chatbot.kb_store import add_document, add_from_file, edit_document, retire_document, list_documents
+from chatbot.kb_store import (
+    add_document, add_from_file, edit_document, retire_document, 
+    list_documents, delete_document, restore_document
+)
 from chatbot.database import get_connection
 from chatbot.cache import get_cache
 from chatbot.bootstrap import ensure_db
@@ -77,7 +80,7 @@ if menu == "Log Out":
 elif menu == "Documents":
     st.title("📚 Knowledge Base Documents")
     
-    # Add Document Form (key changes to reset the form after success)
+    # --- ADD DOCUMENT ---
     with st.expander("➕ Add New Document"):
         with st.form(key=f"add_doc_{st.session_state.form_key}"):
             title = st.text_input("Title")
@@ -109,12 +112,12 @@ elif menu == "Documents":
                         
                         get_cache().invalidate()
                         st.success("Document added and indexed successfully!")
-                        st.session_state.form_key += 1  # Resets the form fields to empty
+                        st.session_state.form_key += 1  
                         st.rerun()
                     except Exception as e:
-                        st.error(f"Error: {e}. (Note: If uploading a PDF, ensure it contains real text and not just scanned images).")
+                        st.error(f"Error: {e}")
 
-    # List Documents
+    # --- LIST AND MANAGE DOCUMENTS ---
     docs = list_documents()
     if not docs:
         st.info("No documents in the knowledge base yet.")
@@ -122,23 +125,83 @@ elif menu == "Documents":
         df = pd.DataFrame(docs)
         st.dataframe(df, use_container_width=True)
         
-        # Edit / Retire actions (Filtering out retired docs from the dropdown)
         st.subheader("Manage Document")
-        active_docs = [d for d in docs if d["status"] == "active"]
+        doc_options = {f"{d['document_id']} - {d['title']} ({d['status']})": d for d in docs}
+        selected_label = st.selectbox("Select Document to Manage", list(doc_options.keys()))
+        selected_doc = doc_options[selected_label]
+        doc_id = selected_doc["document_id"]
         
-        if active_docs:
-            doc_id = st.selectbox("Select Document ID", [d["document_id"] for d in active_docs])
-            col1, col2 = st.columns(2)
-            with col1:
-                if st.button("🗑️ Retire Document"):
+        # Fetch the full text content from the DB so we can edit it
+        with get_connection() as conn:
+            full_doc = conn.execute("SELECT content FROM KNOWLEDGE_DOCUMENT WHERE document_id = ?", (doc_id,)).fetchone()
+            current_content = full_doc["content"] if full_doc and full_doc["content"] else ""
+
+        # --- RESTORE SECTION (If it's retired) ---
+        if selected_doc["status"] == "retired":
+            st.warning("This document is currently RETIRED and will not be used by the chatbot.")
+            if st.button("♻️ Restore to Active"):
+                restore_document(doc_id, admin_id=st.session_state.admin_id)
+                get_cache().invalidate()
+                st.success("Document restored to active!")
+                st.rerun()
+
+        # --- EDIT SECTION ---
+        with st.expander("✏️ Edit Document (Full Text & Metadata)", expanded=False):
+            with st.form(f"edit_form_{doc_id}"):
+                new_title = st.text_input("Title", value=selected_doc['title'])
+                new_category = st.text_input("Category", value=selected_doc['category'])
+                new_office = st.text_input("Responsible Office", value=selected_doc['responsible_office'])
+                new_source = st.text_input("Source Reference", value=selected_doc.get('source_reference', ''))
+                
+                try:
+                    curr_date = datetime.strptime(str(selected_doc['review_date'])[:10], "%Y-%m-%d").date()
+                except:
+                    curr_date = date.today()
+                new_date = st.date_input("Review Date", value=curr_date)
+                
+                new_content = st.text_area("Document Content (Edit Text Directly)", value=current_content, height=300)
+                
+                if st.form_submit_button("Save All Changes"):
+                    edit_document(
+                        doc_id, 
+                        admin_id=st.session_state.admin_id,
+                        title=new_title, 
+                        category=new_category, 
+                        responsible_office=new_office, 
+                        source_reference=new_source,
+                        review_date=str(new_date),
+                        content=new_content
+                    )
+                    get_cache().invalidate()
+                    st.success("Document completely updated and re-indexed!")
+                    st.rerun()
+
+        # --- RETIRE & DELETE ---
+        st.markdown("---")
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            if selected_doc["status"] == "active":
+                if st.button("🗄️ Retire Document (Archive)"):
                     retire_document(doc_id, admin_id=st.session_state.admin_id)
                     get_cache().invalidate()
-                    st.success("Document retired.")
+                    st.success("Document archived.")
                     st.rerun()
-            with col2:
-                st.caption("Note: Editing document content requires re-upload.")
-        else:
-            st.info("No active documents to manage.")
+            else:
+                st.caption("Document is already retired.")
+        
+        with col2:
+            with st.popover("⚠️ Permanent Delete"):
+                st.warning("This will permanently remove the document and its text chunks.")
+                confirm = st.checkbox(f"I confirm I want to delete ID {doc_id}")
+                if st.button("Delete Permanently", type="primary", disabled=not confirm):
+                    try:
+                        delete_document(doc_id, admin_id=st.session_state.admin_id)
+                        get_cache().invalidate()
+                        st.success("Permanently deleted.")
+                        st.rerun()
+                    except Exception as e:
+                        st.error(f"Error: {e}")
 
 # 2. Analytics View
 elif menu == "Analytics":

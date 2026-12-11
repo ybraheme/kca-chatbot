@@ -9,7 +9,7 @@ from chatbot.logger import log_query
 from chatbot.database import get_connection
 from chatbot.social import classify_social, SOCIAL_RESPONSES, is_meta_question, is_emergency
 from chatbot.rate_limiter import RateLimiter
-
+from chatbot.kb_store import get_active_document_count # NEW IMPORT
 
 def _get_limiter():
     import streamlit as st
@@ -85,6 +85,12 @@ def handle_request(question: str, history: list = None) -> dict:
     if len(question) > config.MAX_QUESTION_LEN:
         return {"answer": f"Too long (max {config.MAX_QUESTION_LEN} chars).", "sources": [], "outcome": "declined", "model_used": ""}
 
+    # --- NEW: CHECK IF DATABASE IS EMPTY ---
+    if get_active_document_count() == 0:
+        return {"answer": "The knowledge base is currently empty. The administrator is updating our records. Please check back later!", 
+                "sources": [], "outcome": "declined", "model_used": "local/fallback"}
+    # ---------------------------------------
+
     # 2. Social fast-path (0 credits)
     social = classify_social(question)
     if social == "capability":
@@ -127,7 +133,7 @@ def handle_request(question: str, history: list = None) -> dict:
         return result
 
     # 7. RAG (Option A) — 1 credit
-    passages = retrieve(question)
+    passages = retrieve(question, history=history) # FIXED: passing history for context
     if not passages:
         top = get_active_topics_summary(max_items=3)
         answer = (

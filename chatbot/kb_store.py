@@ -82,12 +82,14 @@ def edit_document(doc_id, *, admin_id, db_path=None, **fields) -> None:
     if not updates:
         return
     with transaction(db_path) as conn:
+        # Update document metadata
         set_sql = ", ".join(f"{k} = ?" for k in updates)
         conn.execute(
             f"UPDATE KNOWLEDGE_DOCUMENT SET {set_sql}, updated_at = CURRENT_TIMESTAMP "
             f"WHERE document_id = ?",
             (*updates.values(), doc_id),
         )
+        # If text content is updated, re-chunk it
         if "content" in updates:
             conn.execute("DELETE FROM PASSAGE WHERE document_id = ?", (doc_id,))
             for idx, p in enumerate(_split(updates["content"])):
@@ -116,6 +118,48 @@ def retire_document(doc_id, *, admin_id, db_path=None) -> None:
         )
 
 
+def restore_document(doc_id: int, *, admin_id: int, db_path=None) -> None:
+    """Un-retire a document, setting it back to active."""
+    with transaction(db_path) as conn:
+        conn.execute(
+            "UPDATE KNOWLEDGE_DOCUMENT SET status = 'active', updated_at = CURRENT_TIMESTAMP "
+            "WHERE document_id = ?",
+            (doc_id,),
+        )
+        conn.execute(
+            "INSERT INTO KB_CHANGE_RECORD (document_id, admin_id, action, change_summary) "
+            "VALUES (?,?, 'edit', 'Restored to active')",
+            (doc_id, admin_id),
+        )
+
+
+def delete_document(doc_id: int, *, admin_id: int, db_path=None) -> None:
+    """Hard delete a document and safely clean up ALL foreign key references."""
+    with transaction(db_path) as conn:
+        # 1. Get title for the audit log
+        row = conn.execute("SELECT title FROM KNOWLEDGE_DOCUMENT WHERE document_id = ?", (doc_id,)).fetchone()
+        doc_title = row[0] if row else f"ID {doc_id}"
+
+        # 2. Clear Foreign Key from QUERY_LOG
+        conn.execute("UPDATE QUERY_LOG SET matched_document_id = NULL WHERE matched_document_id = ?", (doc_id,))
+        
+        # 3. Clear Foreign Keys from KB_CHANGE_RECORD
+        conn.execute("DELETE FROM KB_CHANGE_RECORD WHERE document_id = ?", (doc_id,))
+        
+        # 4. Delete Passages
+        conn.execute("DELETE FROM PASSAGE WHERE document_id = ?", (doc_id,))
+        
+        # 5. Delete Document
+        conn.execute("DELETE FROM KNOWLEDGE_DOCUMENT WHERE document_id = ?", (doc_id,))
+        
+        # 6. Log the deletion safely (document_id is NULL because the doc is gone)
+        conn.execute(
+            """INSERT INTO KB_CHANGE_RECORD (document_id, admin_id, action, change_summary) 
+               VALUES (NULL, ?, 'retire', ?)""",
+            (admin_id, f"HARD DELETED: {doc_title}")
+        )
+
+
 def list_documents(db_path=None) -> list[dict]:
     with get_connection(db_path) as conn:
         rows = conn.execute(
@@ -133,3 +177,9 @@ def is_outdated(review_date_str: str, interval_days: int) -> bool:
     except (ValueError, TypeError):
         return False
     return (date.today() - rd).days > interval_days
+
+def get_active_document_count(db_path=None) -> int:
+    """Check how many active documents exist in the database."""
+    with get_connection(db_path) as conn:
+        row = conn.execute("SELECT COUNT(*) FROM KNOWLEDGE_DOCUMENT WHERE status = 'active'").fetchone()
+        return row[0] if row else 0

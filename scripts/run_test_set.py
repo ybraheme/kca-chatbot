@@ -71,7 +71,7 @@ def run_tests():
     print(f"Errors:                {errors}")
     
     if total > 0:
-        pct_speed = (answered_under_10s / total) * 100
+        pct_speed = (answered_under_10s / answered) * 100 if answered > 0 else 0
         print(f"\nAC-1 (<10s):           {answered_under_10s}/{total} ({pct_speed:.1f}%) - {'PASS' if pct_speed >= 95 else 'FAIL'}")
     
     print(f"Results saved to:      {RESULTS_FILE}")

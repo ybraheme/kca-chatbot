@@ -52,26 +52,32 @@ def load_index(db_path=None):
     return passages, vec, matrix
 
 
-def retrieve(question: str, *, threshold=None, top_k=None, db_path=None) -> list:
+def retrieve(question: str, history: list = None, *, threshold: float = None, top_k: int = None, db_path=None) -> list[dict]:
+    """Return passages above threshold, ranked by cosine similarity, capped at top_k."""
     threshold = config.RELEVANCE_THRESHOLD if threshold is None else threshold
     top_k = config.TOP_K if top_k is None else top_k
-
     passages, vec, matrix = load_index(db_path)
     if not passages:
         return []
+    
+    # --- NEW CONTEXT LOGIC ---
+    # If there is history, we append the last 2 user questions to the search query
+    search_query = question
+    if history:
+        past_questions = " ".join([turn["q"] for turn in history[-2:]])
+        search_query = f"{past_questions} {question}"
+    # -------------------------
 
-    q_norm = _normalise(question)
-    q_vec = vec.transform([q_norm])
+    q_vec = vec.transform([search_query]) # Use search_query instead of question
     sims = cosine_similarity(q_vec, matrix).flatten()
-
     ranked = sorted(
         [(i, float(s)) for i, s in enumerate(sims) if s >= threshold],
         key=lambda x: x[1], reverse=True,
     )[:top_k]
-
+    
     out = []
     for i, score in ranked:
         p = dict(passages[i])
-        p["score"] = round(score, 4)
+        p["score"] = score
         out.append(p)
     return out
