@@ -9,7 +9,8 @@ from chatbot.logger import log_query
 from chatbot.database import get_connection
 from chatbot.social import classify_social, SOCIAL_RESPONSES, is_meta_question, is_emergency
 from chatbot.rate_limiter import RateLimiter
-from chatbot.kb_store import get_active_document_count # NEW IMPORT
+from chatbot.kb_store import get_active_document_count
+
 
 def _get_limiter():
     import streamlit as st
@@ -85,21 +86,23 @@ def handle_request(question: str, history: list = None) -> dict:
     if len(question) > config.MAX_QUESTION_LEN:
         return {"answer": f"Too long (max {config.MAX_QUESTION_LEN} chars).", "sources": [], "outcome": "declined", "model_used": ""}
 
-    # --- NEW: CHECK IF DATABASE IS EMPTY ---
+    # --- ABSOLUTE FIRST CHECK: IS DATABASE EMPTY? ---
     if get_active_document_count() == 0:
         return {"answer": "The knowledge base is currently empty. The administrator is updating our records. Please check back later!", 
                 "sources": [], "outcome": "declined", "model_used": "local/fallback"}
-    # ---------------------------------------
 
     # 2. Social fast-path (0 credits)
     social = classify_social(question)
-    if social == "capability":
+    
+    if social in ["capability", "greeting"]:
         cats = get_active_categories()
         if cats:
-            msg = f"I currently have documents covering: **{', '.join(cats)}**. What would you like to know?"
+            topic_text = get_active_topics_summary(max_items=4)
+            msg = f"Hello! 👋 I'm the KCA Student Support Assistant. I can currently help you with **{topic_text}**. What would you like to know?"
         else:
-            msg = "My knowledge base is empty right now. Please contact the Admissions Office."
+            msg = "The knowledge base is currently empty. The administrator is updating our records. Please check back later!"
         return {"answer": msg, "sources": [], "outcome": "answered", "model_used": "local/template"}
+        
     if social:
         return {"answer": SOCIAL_RESPONSES[social], "sources": [], "outcome": "answered", "model_used": "local/template"}
 
@@ -114,6 +117,7 @@ def handle_request(question: str, history: list = None) -> dict:
         return {"answer": msg, "sources": [], "outcome": "declined", "model_used": ""}
 
     # 5. Cache (FR-44)
+    # Note: We do NOT cache greetings or empty DB messages, so we only check cache here.
     cache = get_cache()
     cached = cache.get(question)
     if cached:
@@ -133,7 +137,7 @@ def handle_request(question: str, history: list = None) -> dict:
         return result
 
     # 7. RAG (Option A) — 1 credit
-    passages = retrieve(question, history=history) # FIXED: passing history for context
+    passages = retrieve(question, history=history)
     if not passages:
         top = get_active_topics_summary(max_items=3)
         answer = (
