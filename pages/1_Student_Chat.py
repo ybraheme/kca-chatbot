@@ -2,6 +2,7 @@
 import streamlit as st
 from app import handle_request
 from chatbot import chat_db
+from chatbot.logger import prune_old
 import config
 from chatbot.bootstrap import ensure_db
 ensure_db()
@@ -12,8 +13,22 @@ if "current_session_id" not in st.session_state:
 if "history" not in st.session_state:
     st.session_state.history = []
 
+# Run retention pruning once per browser session (query log + chat tables)
+if "pruned" not in st.session_state:
+    try:
+        prune_old()
+        chat_db.prune_old_chats()
+    except Exception:
+        pass  # never block the chat page if pruning fails
+    st.session_state.pruned = True
+
 st.title("💬 Student Support Chat")
-st.info("**Do not enter personal details.** Answers come from KCA documents; confirm important matters with the office.")
+st.info(
+    "**Do not enter personal details.** Conversations are stored with personal "
+    "identifiers masked (emails, phone numbers, registration numbers and IDs) "
+    "and are automatically deleted after 90 days. Answers come from KCA documents; "
+    "confirm important matters with the office."
+)
 
 # SIDEBAR: Chat History
 with st.sidebar:
@@ -22,7 +37,7 @@ with st.sidebar:
         st.session_state.current_session_id = None
         st.session_state.history = []
         st.rerun()
-    
+
     st.divider()
     sessions = chat_db.get_sessions()
     for sess in sessions:
@@ -43,8 +58,8 @@ with st.sidebar:
 # MAIN CHAT AREA
 if st.session_state.current_session_id:
     messages = chat_db.get_messages(st.session_state.current_session_id)
-    st.session_state.history = [{"q": m["content"], "a": messages[i+1]["content"]} 
-                                for i, m in enumerate(messages) 
+    st.session_state.history = [{"q": m["content"], "a": messages[i+1]["content"]}
+                                for i, m in enumerate(messages)
                                 if m["role"] == "user" and i+1 < len(messages) and messages[i+1]["role"] == "assistant"]
     st.session_state.history = st.session_state.history[-config.HISTORY_WINDOW:]
 else:
@@ -59,7 +74,7 @@ for msg in messages:
 if prompt := st.chat_input("Type your question..."):
     if not st.session_state.current_session_id:
         st.session_state.current_session_id = chat_db.create_session(prompt)
-    
+
     chat_db.save_message(st.session_state.current_session_id, "user", prompt)
     with st.chat_message("user"):
         st.markdown(prompt)
