@@ -211,14 +211,32 @@ elif menu == "Analytics":
         total = conn.execute("SELECT COUNT(*) FROM QUERY_LOG").fetchone()[0]
         answered = conn.execute("SELECT COUNT(*) FROM QUERY_LOG WHERE outcome = 'answered'").fetchone()[0]
         declined = conn.execute("SELECT COUNT(*) FROM QUERY_LOG WHERE outcome = 'declined'").fetchone()[0]
+        cached = conn.execute("SELECT COUNT(*) FROM QUERY_LOG WHERE outcome = 'cached'").fetchone()[0]
         errors = conn.execute("SELECT COUNT(*) FROM QUERY_LOG WHERE outcome = 'error'").fetchone()[0]
-        
-        col1, col2, col3, col4 = st.columns(4)
+
+        # Resolution rate (answered + cached served without staff referral)
+        resolved = answered + cached
+        resolution_rate = (resolved / total * 100) if total else 0.0
+
+        col1, col2, col3, col4, col5 = st.columns(5)
         col1.metric("Total Queries", total)
         col2.metric("Answered", answered)
-        col3.metric("Declined", declined)
-        col4.metric("Errors", errors)
-        
+        col3.metric("Cached", cached)
+        col4.metric("Declined", declined)
+        col5.metric("Errors", errors)
+
+        st.metric("Resolution Rate (Answered + Cached)", f"{resolution_rate:.1f}%")
+
+        # Outcome breakdown chart
+        st.subheader("Outcome Breakdown")
+        outcome_rows = conn.execute(
+            "SELECT outcome, COUNT(*) as c FROM QUERY_LOG GROUP BY outcome ORDER BY c DESC"
+        ).fetchall()
+        if outcome_rows:
+            st.bar_chart(pd.DataFrame(outcome_rows, columns=["Outcome", "Count"]).set_index("Outcome"))
+        else:
+            st.write("No outcome data yet.")
+
         # Top Topics
         st.subheader("Top 10 Topics")
         topics = conn.execute("SELECT topic_category, COUNT(*) as c FROM QUERY_LOG WHERE topic_category IS NOT NULL GROUP BY topic_category ORDER BY c DESC LIMIT 10").fetchall()
@@ -227,6 +245,17 @@ elif menu == "Analytics":
         else:
             st.write("No topic data yet.")
 
+        # Cached (repeated) questions
+        st.subheader("Most Frequently Cached Questions")
+        cached_q = conn.execute(
+            "SELECT question_anonymised, COUNT(*) as hits FROM QUERY_LOG "
+            "WHERE outcome = 'cached' GROUP BY question_anonymised ORDER BY hits DESC LIMIT 20"
+        ).fetchall()
+        if cached_q:
+            st.dataframe(pd.DataFrame(cached_q, columns=["Anonymised Question", "Cache Hits"]), use_container_width=True)
+        else:
+            st.write("No cached questions yet.")
+
         # Unanswered Questions
         st.subheader("Unanswered (Declined) Questions")
         unans = conn.execute("SELECT timestamp, question_anonymised FROM QUERY_LOG WHERE outcome = 'declined' ORDER BY timestamp DESC LIMIT 50").fetchall()
@@ -234,7 +263,7 @@ elif menu == "Analytics":
             st.dataframe(pd.DataFrame(unans, columns=["Date", "Anonymised Question"]), use_container_width=True)
         else:
             st.write("No unanswered questions.")
-            
+
         # Export
         st.subheader("Export Data")
         all_logs = conn.execute("SELECT * FROM QUERY_LOG").fetchall()
