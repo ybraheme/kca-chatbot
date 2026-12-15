@@ -9,7 +9,7 @@ class LLMUnavailable(Exception):
 
 
 def _call_groq(prompt: str) -> str:
-    """Call Groq (primary)."""
+    """Call Groq (primary). Raises ValueError if the model returns empty text."""
     client = Groq(api_key=config.GROQ_API_KEY)
     resp = client.chat.completions.create(
         model=config.PRIMARY_MODEL,
@@ -17,18 +17,24 @@ def _call_groq(prompt: str) -> str:
         temperature=0.1,
         max_tokens=500,
     )
-    return resp.choices[0].message.content.strip()
+    text = (resp.choices[0].message.content or "").strip()
+    if not text:
+        raise ValueError("Groq returned empty content")
+    return text
 
 
 def _call_gemini(prompt: str) -> str:
-    """Call Gemini (fallback) using the NEW google-genai SDK."""
+    """Call Gemini (fallback) using the NEW google-genai SDK. Raises ValueError if empty."""
     from google import genai
     client = genai.Client(api_key=config.GEMINI_API_KEY)
     resp = client.models.generate_content(
         model=config.FALLBACK_MODEL,
         contents=prompt,
     )
-    return resp.text.strip()
+    text = (getattr(resp, "text", "") or "").strip()
+    if not text:
+        raise ValueError("Gemini returned empty content")
+    return text
 
 
 def _retry(fn, prompt: str):
@@ -47,7 +53,7 @@ def _retry(fn, prompt: str):
 def generate(prompt: str) -> dict:
     """
     Try primary, then fallback. Returns {'text': str, 'model_used': str}.
-    Raises LLMUnavailable if both fail (FR-43).
+    Raises LLMUnavailable if both fail (FR-43). Empty responses are treated as failures.
     """
     # Try primary
     try:

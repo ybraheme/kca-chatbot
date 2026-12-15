@@ -49,8 +49,9 @@ def _handle_meta_question(question, history):
     )
     try:
         result = generate(prompt)
-        return {"answer": result["text"], "sources": [], "outcome": "answered",
-                "model_used": result["model_used"]}
+        return {"answer": (result.get("text") or "").strip() or "Please try asking again in a different way.",
+                "sources": [], "outcome": "answered",
+                "model_used": result.get("model_used", "")}
     except LLMUnavailable:
         return {"answer": "Please try again in a moment.", "sources": [],
                 "outcome": "error", "model_used": ""}
@@ -68,8 +69,11 @@ def _handle_emergency(question):
     )
     try:
         result = generate(prompt)
-        return {"answer": result["text"], "sources": [], "outcome": "answered",
-                "model_used": f"emergency/{result['model_used']}"}
+        text = (result.get("text") or "").strip()
+        if not text:
+            text = "Please contact the Finance Office immediately: Room 12, +254 700 000 000."
+        return {"answer": text, "sources": [], "outcome": "answered",
+                "model_used": f"emergency/{result.get('model_used', '')}"}
     except LLMUnavailable:
         return {"answer": "Please contact the Finance Office immediately: Room 12, +254 700 000 000.",
                 "sources": [], "outcome": "answered", "model_used": "local/emergency"}
@@ -88,12 +92,12 @@ def handle_request(question: str, history: list = None) -> dict:
 
     # --- ABSOLUTE FIRST CHECK: IS DATABASE EMPTY? ---
     if get_active_document_count() == 0:
-        return {"answer": "The knowledge base is currently empty. The administrator is updating our records. Please check back later!", 
+        return {"answer": "The knowledge base is currently empty. The administrator is updating our records. Please check back later!",
                 "sources": [], "outcome": "declined", "model_used": "local/fallback"}
 
     # 2. Social fast-path (0 credits)
     social = classify_social(question)
-    
+
     if social in ["capability", "greeting"]:
         cats = get_active_categories()
         if cats:
@@ -102,7 +106,7 @@ def handle_request(question: str, history: list = None) -> dict:
         else:
             msg = "The knowledge base is currently empty. The administrator is updating our records. Please check back later!"
         return {"answer": msg, "sources": [], "outcome": "answered", "model_used": "local/template"}
-        
+
     if social:
         return {"answer": SOCIAL_RESPONSES[social], "sources": [], "outcome": "answered", "model_used": "local/template"}
 
@@ -117,7 +121,6 @@ def handle_request(question: str, history: list = None) -> dict:
         return {"answer": msg, "sources": [], "outcome": "declined", "model_used": ""}
 
     # 5. Cache (FR-44)
-    # Note: We do NOT cache greetings or empty DB messages, so we only check cache here.
     cache = get_cache()
     cached = cache.get(question)
     if cached:
@@ -153,8 +156,8 @@ def handle_request(question: str, history: list = None) -> dict:
     prompt = build(question, passages, history)
     try:
         result = generate(prompt)
-        answer = result["text"]
-        model_used = result["model_used"]
+        answer = (result.get("text") or "").strip()
+        model_used = result.get("model_used", "")
     except LLMUnavailable:
         elapsed_ms = int((time.time() - start) * 1000)
         log_query({"question": question, "outcome": "error", "response_time_ms": elapsed_ms,
@@ -163,7 +166,8 @@ def handle_request(question: str, history: list = None) -> dict:
         return {"answer": "The assistant is temporarily unavailable. Please try again later.",
                 "sources": [], "outcome": "error", "model_used": ""}
 
-    if "NOT_IN_SOURCES" in answer:
+    # Guard: treat empty or NOT_IN_SOURCES identically — never return sources with no answer
+    if not answer or "NOT_IN_SOURCES" in answer:
         top = get_active_topics_summary(max_items=3)
         answer = (
             f"I couldn't find a clear answer to that. My documents cover **{top}** — "
